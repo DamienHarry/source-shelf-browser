@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   test:
-    name: Check notebook storage and selected exports
+    name: Check standalone notebook, citation matching and exports
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -21,6 +21,7 @@ jobs:
           node-version: 22
           package-manager-cache: false
       - run: node --test shelf.test.cjs
+      - run: node --check shelf-review.cjs
       - run: node --check main.cjs
       - run: node --check preload.cjs
       - run: node --check renderer.js
